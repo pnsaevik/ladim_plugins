@@ -115,8 +115,10 @@ class Forcing:
 
         self._cache = {}
 
-    def update(self, t):
-        self.time_current = self.time_start + self.time_step * t
+    def update(self, t=None, time=None):
+        if time is None:
+            time = self.time_start + self.time_step * t
+        self.time_current = time
         
         i = np.searchsorted(self.forcing_times, self.time_current, side='right')
         tidx_current = np.clip(i - 1, 0, len(self.forcing_times) - 2)

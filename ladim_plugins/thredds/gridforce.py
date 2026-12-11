@@ -411,7 +411,9 @@ class Forcing:
         self._start = np.datetime64(config['gridforce']['start_time'], 's').astype('int64')
         self._dt = float(config['dt'])
 
-    def update(self, t):
+    def update(self, t=None, time=None):
+        if time is not None:  # Seconds since the epoch
+            t = (time - self._start) / self._dt
         i, j, k, l = self.transformer.field_indices([0], [0], [0], t)
         self.cache.update(l)
         self._current_time_step = t
