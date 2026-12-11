@@ -182,7 +182,7 @@ class IBM:
             y = self.state.Y
             h = self.grid.sample_depth(x, y)
 
-            u_btm, v_btm = self.forcing.velocity(x, y, h, tstep=0)
+            u_btm, v_btm = self.forcing.velocity(x, y, h)
             U2 = u_btm*u_btm + v_btm*v_btm
             c = 0.003
             self._ustar = np.sqrt(c * U2)
