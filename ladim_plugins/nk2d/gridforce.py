@@ -172,7 +172,7 @@ class Forcing:
 
     def velocity(self, x, y, z, tstep=0, time=None):
         if time is None:
-            time = self.time_start + self.time_step * tstep
+            time = self.time_current + self.time_step * tstep
         
         t0 = self.forcing_times[self.fields_tidx]
         t1 = self.forcing_times[self.fields_tidx + 1]

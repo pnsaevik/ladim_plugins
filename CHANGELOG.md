@@ -14,6 +14,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
   `velocity` on to ladim. This prepares for a ladim version where the
   velocity is requested by time instead of time step; older ladim versions
   work as before.
+### Fixed
+- nk2d: The velocity was interpolated in time as if the model time was the
+  start time of the simulation (the time step offset was added to the start
+  time instead of the current time).
 
 
 ## [2.12.0] - 2026-11-19
