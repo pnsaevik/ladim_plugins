@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.12.1] - 2026-12-11
+### Changed
+- The gridforce modules of nk2d and thredds accept the time [seconds since
+  the epoch] as the optional argument `time` of `velocity`, in addition to
+  `tstep`, and the gridforce module of vps passes all arguments of
+  `velocity` on to ladim. This prepares for a ladim version where the
+  velocity is requested by time instead of time step; older ladim versions
+  work as before.
+
+
 ## [2.12.0] - 2026-11-19
 ### Changed
 - Requires ladim >= 2.10.0. The vertical diffusion in salmon_lice, egg, larvae,

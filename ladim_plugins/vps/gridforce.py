@@ -59,10 +59,10 @@ class Forcing(ladim.gridforce.ROMS.Forcing):
         v = self.fish_v[j, i]
         return u, v
 
-    def velocity(self, X, Y, Z, tstep=0, method="bilinear"):
+    def velocity(self, X, Y, Z, *args, **kwargs):
         fish_u, fish_v = self.fish_velocity(X, Y)
         if self.use_currents:
-            u, v = super().velocity(X, Y, Z, tstep, method)
+            u, v = super().velocity(X, Y, Z, *args, **kwargs)
             return u + fish_u, v + fish_v
         else:
             return fish_u, fish_v

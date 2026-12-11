@@ -170,8 +170,9 @@ class Forcing:
             self._load_small_fields()
         return self._cache['forcing_times']
 
-    def velocity(self, x, y, z, tstep):
-        time = self.time_start + self.time_step * tstep
+    def velocity(self, x, y, z, tstep=0, time=None):
+        if time is None:
+            time = self.time_start + self.time_step * tstep
         
         t0 = self.forcing_times[self.fields_tidx]
         t1 = self.forcing_times[self.fields_tidx + 1]
