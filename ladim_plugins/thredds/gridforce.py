@@ -408,6 +408,8 @@ class Forcing:
 
         self._current_time_step = 0
         self._grid = grid
+        self._start = np.datetime64(config['gridforce']['start_time'], 's').astype('int64')
+        self._dt = float(config['dt'])
 
     def update(self, t):
         i, j, k, l = self.transformer.field_indices([0], [0], [0], t)
@@ -418,9 +420,13 @@ class Forcing:
     def close(self):
         pass
 
-    def velocity(self, X, Y, Z, tstep=0):
+    def velocity(self, X, Y, Z, tstep=0, time=None):
+        if time is None:
+            t = self._current_time_step + tstep
+        else:  # Seconds since the epoch
+            t = (time - self._start) / self._dt
         to_ijkl = self.transformer.field_indices
-        i, j, k, l = to_ijkl(X, Y, Z, self._current_time_step + tstep)
+        i, j, k, l = to_ijkl(X, Y, Z, t)
         u = self.cache.sample(
             i - 0.5,
             np.int32(j + 0.5),
