@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.12.3] - 2026-12-11
+### Changed
+- mine: The bottom velocity is requested without the argument `tstep`,
+  which is the default (the current time). This prepares for a ladim
+  version without `tstep`; older ladim versions work as before.
+
+
 ## [2.12.2] - 2026-12-11
 ### Changed
 - The gridforce modules of nk2d and thredds accept the time [seconds since
