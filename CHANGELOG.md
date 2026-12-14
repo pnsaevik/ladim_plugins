@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.12.4] - 2026-12-14
+### Fixed
+- egg: The example configuration declares the state variables `temp` and
+  `salt`, which are set by the IBM.
+
+
 ## [2.12.3] - 2026-12-11
 ### Changed
 - mine: The bottom velocity is requested without the argument `tstep`,

@@ -29,6 +29,8 @@ state:
     - super       # Number of actual particles per simulation particle
     - age         # Age of particle [degree-days]
     - egg_buoy    # Boyancy of particle [salinity equivalent]
+    - temp        # Temperature [degrees Celsius]
+    - salt        # Salinity
 
 
 particle_release:
